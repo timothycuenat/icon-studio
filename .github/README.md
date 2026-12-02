@@ -41,7 +41,7 @@ Textes complets : [licences des composants tiers](../app/THIRD-PARTY-LICENSES.md
 
 ## 🚀 Démarrer
 
-**Rien à installer, pas de droits administrateur.** Sur GitHub : bouton **Code** → **Download ZIP**, puis décompresser.
+**Rien à installer, pas de droits administrateur.** Téléchargez `Icon-Studio-x.y.z.zip` depuis la [dernière version](https://github.com/timothycuenat/icon-studio/releases/latest), puis décompressez.
 
 | Système | À faire |
 |---|---|
