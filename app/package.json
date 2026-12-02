@@ -1,0 +1,24 @@
+{
+  "name": "icon-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/icons.mjs",
+    "dev": "node scripts/icons.mjs && vite",
+    "build": "node scripts/icons.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "devDependencies": {
+    "@mdi/svg": "^7.4.47",
+    "@phosphor-icons/core": "^2.1.1",
+    "@tabler/icons": "^3.55.0",
+    "fflate": "^0.8.2",
+    "lucide-static": "^1.86.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.2.0"
+  },
+  "description": "Icônes de boutons pour Companion et Stream Deck",
+  "author": "timothycuenat",
+  "license": "MIT"
+}

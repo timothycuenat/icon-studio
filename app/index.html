@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Icon Studio</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="./favicon.svg" alt="" />
+        <strong>Icon Studio</strong>
+      </div>
+      <div class="segmented" role="tablist">
+        <button type="button" id="view-edit" data-icon="edit">Éditeur</button>
+        <button type="button" id="view-board" data-icon="board">Planche</button>
+        <button type="button" id="view-deck" data-icon="deck">Stream Deck</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-lucide" data-icon="library" title="Catalogues d'icônes (L)">Icônes</button>
+        <button type="button" id="btn-import" data-icon="upload" title="Importer un SVG, PNG ou JPEG">Importer</button>
+        <button type="button" id="btn-paste" data-icon="clipboard" title="Coller une image ou du code SVG (Ctrl+V)">Coller</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" id="btn-export" class="primary" data-icon="save" title="Enregistre les PNG dans output/ (Ctrl+S)"><span id="export-label">Enregistrer</span></button>
+        <button type="button" id="btn-export-manual" data-icon="download" title="Exporter la déclinaison ouverte en PNG ou SVG">Exporter</button>
+        <button type="button" id="btn-settings" class="ghost icon-btn" data-icon="settings" aria-label="Réglages" title="Réglages"></button>
+        <button type="button" id="btn-help" class="ghost icon-btn" data-icon="help" aria-label="Aide" title="Aide"></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel library">
+        <div class="panel-head">
+          <h2>Banque <span id="count" class="count">0</span></h2>
+          <button type="button" id="btn-new" class="icon-btn accent" data-icon="plus" title="Nouvelle icône" aria-label="Nouvelle icône"></button>
+        </div>
+        <div class="searchbox" data-icon="search"><input id="search" type="search" placeholder="Rechercher" autocomplete="off" /></div>
+        <div id="library-list" class="library-list"></div>
+        <div id="pick-bar" class="pick-bar" hidden>
+          <span id="pick-count"></span>
+          <button type="button" id="pick-clear" class="ghost">Annuler</button>
+          <button type="button" id="pick-delete" class="danger-solid">Supprimer</button>
+        </div>
+      </aside>
+
+      <main class="center">
+        <section id="editor-view" class="editor">
+          <div class="bezel">
+            <div id="stage" class="face stage is-clear">
+              <div id="stage-clip" class="face-clip">
+                <div id="safe" class="safe" hidden></div>
+                <div id="guide-v" class="guide-v" hidden></div>
+                <div id="guide-h" class="guide-h" hidden></div>
+                <div id="stage-art" class="face-art"></div>
+                <div id="stage-empty" class="stage-empty">
+                  <p>Dépose un SVG, un PNG ou un JPEG</p>
+                  <p class="hint">ou clique « Nouvelle icône », ou colle avec Ctrl+V</p>
+                </div>
+              </div>
+              <div id="frame" class="frame" hidden>
+                <span class="frame-stem"></span>
+                <button type="button" id="rotator" class="rotator" aria-label="Pivoter l'icône" title="Pivoter (Maj : pas de 15°)"></button>
+                <button type="button" id="handle" class="handle" aria-label="Redimensionner l'icône" title="Redimensionner"></button>
+              </div>
+            </div>
+          </div>
+          <div id="toolbar" class="toolbar">
+            <div class="tool-group">
+              <button type="button" id="tool-rot-left" class="icon-btn" data-icon="rotateLeft" title="Pivoter de -90°" aria-label="Pivoter à gauche"></button>
+              <button type="button" id="tool-rot-right" class="icon-btn" data-icon="rotateRight" title="Pivoter de +90°" aria-label="Pivoter à droite"></button>
+              <button type="button" id="tool-flip-x" class="icon-btn" data-icon="flipH" title="Miroir horizontal (H)" aria-label="Miroir horizontal"></button>
+              <button type="button" id="tool-flip-y" class="icon-btn" data-icon="flipV" title="Miroir vertical (V)" aria-label="Miroir vertical"></button>
+              <button type="button" id="tool-center" class="icon-btn" data-icon="alignCenter" title="Centrer" aria-label="Centrer"></button>
+              <button type="button" id="tool-reset" class="icon-btn" data-icon="reset" title="Réinitialiser position, taille, rotation et miroirs" aria-label="Réinitialiser"></button>
+            </div>
+          </div>
+          <button type="button" id="tool-draw" class="draw-btn" data-icon="draw">Modifier le dessin</button>
+        </section>
+        <section id="deck-view" class="deck-view" hidden>
+          <div class="deck">
+            <div id="deck-grid" class="deck-grid"></div>
+          </div>
+          <div class="deck-options">
+            <label class="check"><input type="checkbox" id="deck-glass" checked /> Vitre</label>
+            <button type="button" id="deck-reset" class="ghost">Remplissage automatique</button>
+          </div>
+          <p class="hint">Stream Deck Mini : 6 touches de 80 × 80 px. Clique une touche pour choisir son icône. Un fond transparent apparaît noir. Aperçu approximatif : reflets et couleurs varient sur l'appareil.</p>
+        </section>
+        <section id="board-view" class="board" hidden>
+          <div id="board-filters" class="board-filters" role="group" aria-label="Filtrer par déclinaison"></div>
+          <div id="board-grid" class="board-grid"></div>
+        </section>
+      </main>
+
+      <aside class="panel inspector">
+        <section id="identity" class="identity">
+          <div id="stage-head" class="stage-head"></div>
+          <h3>Déclinaisons</h3>
+          <div id="variation-list" class="variation-list"></div>
+          <div id="variation-actions" class="variation-actions"></div>
+        </section>
+        <div id="inspector" class="settings"></div>
+      </aside>
+    </div>
+
+    <footer class="status">
+      <span id="status-storage"></span>
+      <span id="status-save"></span>
+    </footer>
+
+    <input
+      id="file-input"
+      type="file"
+      accept="image/svg+xml,image/png,image/jpeg,image/webp,.svg,.png,.jpg,.jpeg,.webp"
+      multiple
+      hidden
+    />
+    <datalist id="variant-names"><option value="Light"></option><option value="Dark"></option></datalist>
+    <div id="ctx-menu" class="ctx-menu" role="menu" hidden></div>
+    <div id="drop" class="drop" hidden>Relâche pour ajouter à la banque</div>
+    <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo" hidden>Annuler</button></div>
+
+    <dialog id="lucide-dialog">
+      <div class="lu-head">
+        <h2>Icônes</h2>
+        <div class="searchbox" data-icon="search"><input id="lucide-search" type="search" placeholder="Rechercher : home, mic, maison…" autocomplete="off" /></div>
+        <form method="dialog"><button type="submit" class="ghost">Fermer</button></form>
+      </div>
+      <div class="lu-sources">
+        <div id="catalog-tabs" class="segmented"></div>
+        <select id="catalog-style" aria-label="Style d'icône"></select>
+      </div>
+      <div class="lu-options">
+        <label>Épaisseur du trait <input type="range" id="lucide-stroke" min="0.5" max="3" step="0.25" value="2" /> <output id="lucide-stroke-out">2</output></label>
+        <p id="lucide-info" class="hint">Chargement…</p>
+      </div>
+      <div id="lucide-grid" class="lu-grid"></div>
+    </dialog>
+
+    <dialog id="export-dialog">
+      <div id="export-body"></div>
+      <form method="dialog" class="row dialog-actions"><button type="submit" class="ghost">Fermer</button></form>
+    </dialog>
+
+    <dialog id="svg-dialog">
+      <div class="svg-top">
+        <h2>Éditeur SVG</h2>
+        <div class="tool-group">
+          <button type="button" data-tool="select" data-icon="pointer" title="Sélectionner et déplacer">Sélection</button>
+          <button type="button" data-tool="line" data-icon="line">Ligne</button>
+          <button type="button" data-tool="rect" data-icon="square">Rectangle</button>
+          <button type="button" data-tool="circle" data-icon="circle">Cercle</button>
+          <button type="button" data-tool="pen" data-icon="pen">Plume</button>
+        </div>
+        <div class="tool-group">
+          <button type="button" id="svg-undo" class="icon-btn" data-icon="reset" title="Annuler (Ctrl+Z)" aria-label="Annuler"></button>
+          <button type="button" id="svg-duplicate" class="icon-btn" data-icon="copy" title="Dupliquer la forme" aria-label="Dupliquer"></button>
+          <button type="button" id="svg-delete" class="icon-btn" data-icon="trash" title="Supprimer la forme (Suppr)" aria-label="Supprimer"></button>
+        </div>
+      </div>
+      <div class="svg-body">
+        <svg id="svg-canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="svg-side">
+          <label class="field"><span>Magnétisme de la grille</span>
+            <select id="svg-snap"><option value="1">1 unité</option><option value="0.5" selected>0,5</option><option value="0.25">0,25</option><option value="0">Libre</option></select>
+          </label>
+          <label class="field"><span id="svg-width-label">Épaisseur du trait</span>
+            <span class="slider-row"><input id="svg-width" type="range" min="0.25" max="4" step="0.05" /><output id="svg-width-out"></output></span>
+          </label>
+          <label class="field"><span>Coins arrondis (rectangle)</span><input id="svg-radius" type="number" min="0" step="0.5" /></label>
+          <label class="field svg-code-field"><span>Code SVG</span><textarea id="svg-code" spellcheck="false"></textarea></label>
+        </div>
+      </div>
+      <div class="svg-bottom">
+        <p id="svg-status" class="hint"></p>
+        <button type="button" id="svg-cancel" class="ghost">Annuler</button>
+        <button type="button" id="svg-save" class="primary">Appliquer à l'icône</button>
+      </div>
+    </dialog>
+
+    <dialog id="settings-dialog">
+      <form method="dialog">
+        <h2>Réglages</h2>
+        <h3>Déclinaisons</h3>
+        <label class="setting">
+          <span><strong>Créer Light et Dark automatiquement</strong><small>Chaque nouvelle icône SVG reçoit tout de suite sa version aux couleurs opposées.</small></span>
+          <input type="checkbox" class="switch" data-pref="autoOpposite" />
+        </label>
+        <label class="setting">
+          <span><strong>Lier le placement des déclinaisons</strong><small>Taille, position, rotation, miroir et marge changent sur toutes à la fois, dès la prochaine modification.</small></span>
+          <input type="checkbox" class="switch" data-pref="linkVariants" />
+        </label>
+        <h3>Enregistrement</h3>
+        <label class="setting">
+          <span><strong>Enregistrer automatiquement</strong><small>Écrit les PNG dans output/ après chaque modification. Sinon, bouton Enregistrer ou Ctrl+S.</small></span>
+          <input type="checkbox" class="switch" data-pref="autoSave" />
+        </label>
+        <h3>Affichage</h3>
+        <label class="setting">
+          <span><strong>Montrer la marge</strong><small>Le cadre en pointillés dans l'éditeur. Il n'apparaît pas dans les PNG.</small></span>
+          <input type="checkbox" class="switch" data-pref="showMargin" />
+        </label>
+        <div class="row dialog-actions">
+          <button type="submit" class="primary">Fermer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="help-dialog">
+      <form method="dialog">
+        <h2>Comment s'en servir</h2>
+        <p><strong>Icônes</strong> (touche L) : Lucide, Tabler, Material Design Icons et Phosphor, intégrés à l'outil et disponibles sans internet. <strong>H</strong> et <strong>V</strong> : miroir horizontal et vertical. <strong>Ctrl+Z</strong> annule, <strong>Ctrl+Y</strong> (ou Ctrl+Maj+Z) rétablit.</p>
+        <p>Dépose un SVG (le plus net), un PNG, un JPEG ou un WebP. Tu peux aussi importer un fichier ou coller une image, ou le code SVG, avec Ctrl+V.</p>
+        <p>Le cadre est carré, comme une touche. Règle la taille, aligne, et laisse le magnétisme accrocher le centre et les bords sur le centre du bouton et sur la marge.</p>
+        <p>Pour un SVG, change chaque couleur ou passe tout en blanc ou en noir. Nomme l'icône une seule fois : chaque déclinaison reprend ce nom. « Créer la version Dark/Light » (ou Ctrl+D) fait la déclinaison aux couleurs opposées pour l'autre thème. La planche montre toute la banque.</p>
+        <p><strong>Enregistrer</strong> (ou Ctrl+S) écrit les PNG 288 px dans <strong>output/</strong> : un dossier par icône, un fichier par déclinaison. L'enregistrement se fait aussi tout seul après chaque modification, et seuls les PNG modifiés sont réécrits. Le fond suit l'icône : transparent si elle n'en a pas.</p>
+        <p>Clic droit sur une icône ou une déclinaison pour la supprimer. Ctrl + clic dans la banque pour en sélectionner plusieurs, puis clic droit ou Suppr. Les PNG correspondants sont aussi retirés de <strong>output/</strong>.</p>
+        <p>Companion compose l'image du bouton en 288×288, puis la réduit à l'écran. Exporte en 288 px pour Companion. 144 px convient au logiciel Stream Deck, qui réduit vers la touche : 72 px (Stream Deck, MK.2, Neo), 80 px (Mini), 96 px (XL), 144 px (Stream Deck +).</p>
+        <p>Sur une clé : copie tout ce dossier, puis double-clique le lanceur <strong>DEMARRER Icon Studio</strong>. Les boutons sont dans <strong>app/banque/library.json</strong>.</p>
+        <div class="row dialog-actions">
+          <button type="submit" class="primary">Fermer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
